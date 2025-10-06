@@ -1,0 +1,79 @@
+/* quiz styles */
+
+body {
+    font-family: Arial;
+    background-color: lightblue;
+    padding: 20px;
+}
+
+/* main container */
+.container {
+    background-color: white;
+    padding: 30px;
+    margin: auto;
+    width: 80%;
+    border: 2px solid blue;
+}
+
+h1 {
+    color: darkblue;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    font-size: 18px;
+}
+
+/* question styling */
+.question {
+    background-color: lightgray;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid gray;
+}
+
+h3 {
+    color: black;
+    margin-bottom: 15px;
+}
+
+/* radio buttons */
+input[type="radio"] {
+    margin: 10px 5px;
+}
+
+/* checkboxes */
+input[type="checkbox"] {
+    margin: 10px 5px;
+}
+
+/* submit button */
+button {
+    background-color: green;
+    color: white;
+    padding: 15px 25px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkgreen;
+}
+
+/* results */
+#result {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: yellow;
+    border: 1px solid orange;
+    text-align: center;
+}
+
+/* result marks */
+.result-mark {
+    margin-left: 10px;
+}
+
+/* add more styles here if needed */

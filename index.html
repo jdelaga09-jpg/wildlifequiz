@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- this is my quiz container -->
+    <div class="container">
+        <h1>South Texas Wildlife Quiz</h1>
+        <p>Select the best answer for each question:</p>
+        
+        <!-- question 1 -->
+        <div class="question">
+            <h3>1. What is the proper name for the "Javelina"?</h3>
+            <input type="radio" name="question1" value="a"> A) Capybara<br>
+            <input type="radio" name="question1" value="b"> B) Large Rat-looking Animal<br>
+            <input type="radio" name="question1" value="c"> C) Collard Peccary<br>
+            <input type="radio" name="question1" value="d"> D) Desert Pig<br>
+        </div>
+        
+        <!-- question 2 -->
+        <div class="question">
+            <h3>2. Are Feral Hogs edible?</h3>
+            <input type="radio" name="question2" value="a"> A) Yes, they are edible<br>
+            <input type="radio" name="question2" value="b"> B) Yes, but only certain parts<br>
+            <input type="radio" name="question2" value="c"> C) No, they are not edible<br>
+            <input type="radio" name="question2" value="d"> D) No, I'm from Austin, Texas and am ignorant<br>
+        </div>
+        
+        <!-- question 3 -->
+        <div class="question">
+            <h3>3. Check all animals native to the "Valley" (check all that apply)</h3>
+            <input type="checkbox" name="question3" value="a"> A) Feral Hog<br>
+            <input type="checkbox" name="question3" value="b"> B) Nilgai<br>
+            <input type="checkbox" name="question3" value="c"> C) Black Bear<br>
+            <input type="checkbox" name="question3" value="d"> D) Javelina<br>
+        </div>
+        
+        <!-- question 4 -->
+        <div class="question">
+            <h3>4. How many bucks (male deer) can be harvested yearly in the South Zone of Texas (check all that apply)</h3>
+            <input type="checkbox" name="question4" value="a"> A) As many as wildlife management deems necessary, if permits granted<br>
+            <input type="checkbox" name="question4" value="b"> B) Five<br>
+            <input type="checkbox" name="question4" value="c"> C) Two<br>
+            <input type="checkbox" name="question4" value="d"> D) Three<br>
+        </div>
+        
+        <br>
+        <button onclick="checkAnswers()">Submit Quiz</button>
+        <br><br>
+        <div id="result"></div>
+    </div>
+
+<script>
+// this function will check the answers
+function checkAnswers() {
+    // correct answers
+    var correctAnswers = {
+        question1: 'c',
+        question2: 'a',
+        question3: ['c', 'd'],
+        question4: ['a', 'd']
+    };
+    
+    var score = 0;
+    var totalQuestions = 4;
+    
+    // check question 1
+    var q1Answer = document.querySelector('input[name="question1"]:checked');
+    if (q1Answer && q1Answer.value === correctAnswers.question1) {
+        showResult(1, true);
+        score++;
+    } else {
+        showResult(1, false);
+    }
+    
+    // check question 2
+    var q2Answer = document.querySelector('input[name="question2"]:checked');
+    if (q2Answer && q2Answer.value === correctAnswers.question2) {
+        showResult(2, true);
+        score++;
+    } else {
+        showResult(2, false);
+    }
+    
+    // check question 3 (checkboxes)
+    var q3Answers = document.querySelectorAll('input[name="question3"]:checked');
+    var q3Values = [];
+    for (var i = 0; i < q3Answers.length; i++) {
+        q3Values.push(q3Answers[i].value);
+    }
+    if (q3Values.length === correctAnswers.question3.length && 
+        correctAnswers.question3.every(function(answer) { return q3Values.includes(answer); })) {
+        showResult(3, true);
+        score++;
+    } else {
+        showResult(3, false);
+    }
+    
+    // check question 4 (checkboxes)
+    var q4Answers = document.querySelectorAll('input[name="question4"]:checked');
+    var q4Values = [];
+    for (var i = 0; i < q4Answers.length; i++) {
+        q4Values.push(q4Answers[i].value);
+    }
+    if (q4Values.length === correctAnswers.question4.length && 
+        correctAnswers.question4.every(function(answer) { return q4Values.includes(answer); })) {
+        showResult(4, true);
+        score++;
+    } else {
+        showResult(4, false);
+    }
+    
+    // show final score
+    document.getElementById('result').innerHTML = '<h3>Your Score: ' + score + ' out of ' + totalQuestions + '</h3>';
+}
+
+// function to show correct/incorrect marks
+function showResult(questionNum, isCorrect) {
+    var questionDiv = document.querySelectorAll('.question')[questionNum - 1];
+    var existingMark = questionDiv.querySelector('.result-mark');
+    if (existingMark) {
+        existingMark.remove();
+    }
+    
+    var mark = document.createElement('span');
+    mark.className = 'result-mark';
+    if (isCorrect) {
+        mark.innerHTML = ' ✓';
+        mark.style.color = 'green';
+        mark.style.fontSize = '24px';
+        mark.style.fontWeight = 'bold';
+    } else {
+        mark.innerHTML = ' ✗';
+        mark.style.color = 'red';
+        mark.style.fontSize = '24px';
+        mark.style.fontWeight = 'bold';
+    }
+    
+    var h3 = questionDiv.querySelector('h3');
+    h3.appendChild(mark);
+}
+</script>
+
+</body>
+</html>
